@@ -11,7 +11,8 @@ import OSLog
 import Synchronization
 
 class BGIncrementalSyncTask: BGTask {
-    let identifier = "ch.cbue.protonContactBridge.bgIncrementalSyncTask"
+    // Sideloaders rewrite BGTaskSchedulerPermittedIdentifiers with the new bundle ID.
+    let identifier = "\(Bundle.main.bundleIdentifier ?? "ch.cbue.protonContactBridge").bgIncrementalSyncTask"
     let scheduleDelay = 60.0 * 60.0 * 6  // 6 hours
     private let logger = Logger(
         subsystem: "ch.cbue.protonContactBridge",
